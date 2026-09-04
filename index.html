@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Swadesh Arena — Where the Game Comes Alive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg: #0B0F0D;
+  --bg-1: #101512;
+  --bg-2: #161C18;
+  --elev: #1C2420;
+  --line: #2A322D;
+  --turf: #2E6B4C;
+  --turf-bright: #52A379;
+  --turf-glow: #7BD9A5;
+  --amber: #E7A23B;
+  --red: #C4574B;
+  --white: #F4F5F1;
+  --gray: #94A099;
+  --gray-dim: #5C665F;
+  --font-d: 'Space Grotesk', sans-serif;
+  --font-b: 'Inter', sans-serif;
+  --container: 1180px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font-b);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block; max-width:100%;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input,select,textarea{font-family:inherit;}
+.wrap{max-width:var(--container); margin:0 auto; padding:0 28px;}
+@media(max-width:640px){.wrap{padding:0 20px;}}
+
+h1,h2,h3,h4{font-family:var(--font-d); font-weight:600; line-height:1.05; letter-spacing:-0.01em;}
+.eyebrow{
+  font-size:13px; font-weight:600; color:var(--turf-bright); letter-spacing:0.08em;
+  display:flex; align-items:center; gap:10px; margin-bottom:18px;
+}
+.eyebrow::before{content:""; width:22px; height:2px; background:var(--turf-bright); display:block;}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:16px 30px; font-size:15px; font-weight:600; border-radius:3px;
+  transition:transform .25s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--turf-bright); color:#08120D;}
+.btn-primary:hover{background:var(--turf-glow); transform:translateY(-2px); box-shadow:0 12px 30px -8px rgba(82,163,121,.55);}
+.btn-ghost{border:1px solid rgba(244,245,241,.3); color:var(--white);}
+.btn-ghost:hover{border-color:var(--white); background:rgba(244,245,241,.06); transform:translateY(-2px);}
+.btn-block{width:100%;}
+.btn:disabled{opacity:.4; cursor:not-allowed; transform:none !important;}
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .daycell:focus-visible{
+  outline:2px solid var(--turf-glow); outline-offset:2px;
+}
+
+/* ============ NAV ============ */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  padding:22px 0; transition:background .35s ease, padding .35s ease, border-color .35s ease;
+  border-bottom:1px solid transparent;
+}
+header.solid{background:rgba(11,15,13,.88); backdrop-filter:blur(14px); padding:14px 0; border-color:var(--line);}
+nav{display:flex; align-items:center; justify-content:space-between;}
+.logo{display:flex; align-items:center; gap:11px; font-family:var(--font-d); font-weight:700; font-size:18px; letter-spacing:.01em;}
+.logo-mark{width:34px; height:34px; flex-shrink:0;}
+.logo small{display:block; font-family:var(--font-b); font-weight:500; font-size:10.5px; letter-spacing:.14em; color:var(--gray); margin-top:1px;}
+.nav-links{display:flex; align-items:center; gap:36px; font-size:14.5px; font-weight:500;}
+.nav-links a{color:var(--gray); transition:color .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{display:flex; align-items:center; gap:14px;}
+.hamburger{display:none; flex-direction:column; gap:5px; width:26px;}
+.hamburger span{height:2px; background:var(--white); display:block; transition:.3s;}
+.mobile-panel{
+  position:fixed; inset:0; background:var(--bg-1); z-index:199; padding:100px 28px 40px;
+  display:none; flex-direction:column; gap:26px; font-size:22px; font-family:var(--font-d);
+}
+.mobile-panel.open{display:flex;}
+.mobile-panel a{color:var(--white);}
+.mobile-panel .btn{margin-top:12px;}
+
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .nav-cta .btn-ghost{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end;
+  overflow:hidden; padding-top:160px;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, rgba(46,107,76,.35), transparent 60%),
+    linear-gradient(180deg, #0B0F0D 0%, #0C120F 55%, #0B0F0D 100%);
+}
+.hero-beams{position:absolute; inset:0; opacity:.5; pointer-events:none;}
+.hero-turf{
+  position:absolute; left:0; right:0; bottom:0; height:46%;
+  background:
+    repeating-linear-gradient(100deg, rgba(82,163,121,.10) 0 60px, rgba(82,163,121,.02) 60px 120px),
+    linear-gradient(180deg, rgba(15,26,20,0) 0%, rgba(15,26,20,.9) 85%);
+  transform:perspective(600px) rotateX(55deg); transform-origin:bottom;
+  opacity:.55;
+}
+.hero-vignette{position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.55) 100%);}
+.hero-content{position:relative; z-index:3; padding-bottom:64px;}
+.hero-loc{
+  display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:500; color:var(--gray);
+  border:1px solid var(--line); padding:8px 14px; border-radius:100px; margin-bottom:28px; background:rgba(0,0,0,.25);
+}
+.hero-loc svg{width:14px; height:14px; color:var(--turf-bright);}
+.hero h1{
+  font-size:clamp(42px, 8vw, 96px); text-transform:uppercase; max-width:16ch; margin-bottom:24px;
+}
+.hero h1 span{color:var(--turf-bright);}
+.hero p.sub{font-size:clamp(17px, 2vw, 21px); color:var(--gray); max-width:44ch; margin-bottom:38px; font-weight:400;}
+.hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+@media(max-width:600px){.hero-ctas{flex-direction:column;} .hero-ctas .btn{width:100%;}}
+
+/* ============ QUICK BOOK BAR ============ */
+.quickbook{
+  position:relative; z-index:4; background:var(--elev); border-top:1px solid var(--line);
+}
+.qb-inner{
+  padding:32px 0; display:grid; grid-template-columns:1.1fr 1fr 1fr .9fr .9fr 1.1fr auto; gap:16px; align-items:end;
+}
+.qb-field{display:flex; flex-direction:column; gap:8px;}
+.qb-field label{font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--gray);}
+.qb-field input, .qb-field select{
+  background:var(--bg-2); border:1px solid var(--line); color:var(--white); padding:12px 12px; border-radius:2px; font-size:14.5px;
+  height:46px;
+}
+.qb-field input:focus, .qb-field select:focus{border-color:var(--turf-bright); outline:none;}
+.qb-msg{grid-column:1/-1; padding:16px; background:rgba(82,163,121,.1); border:1px solid rgba(82,163,121,.35); border-radius:3px; font-size:14.5px; display:none;}
+.qb-msg.show{display:block;}
+.qb-err{color:var(--red); font-size:12.5px; min-height:16px; margin-top:2px;}
+@media(max-width:1050px){.qb-inner{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.qb-inner{grid-template-columns:1fr;}}
+
+/* ============ SECTION GENERIC ============ */
+section{position:relative;}
+.section-pad{padding:120px 0;}
+@media(max-width:768px){.section-pad{padding:80px 0;}}
+.section-head{max-width:640px; margin-bottom:56px;}
+.section-head h2{font-size:clamp(32px, 5vw, 52px); text-transform:uppercase;}
+.section-head p{color:var(--gray); font-size:17px; margin-top:16px; max-width:52ch;}
+
+/* ============ ABOUT ============ */
+.about{background:var(--bg-1); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+.about-copy p{color:var(--gray); font-size:17px; margin-bottom:18px; max-width:50ch;}
+.about-tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;}
+.tag{font-size:13px; font-weight:500; padding:8px 14px; border:1px solid var(--line); border-radius:100px; color:var(--gray);}
+.about-visual{
+  aspect-ratio:4/5; border-radius:4px; position:relative; overflow:hidden;
+  background:
+    repeating-linear-gradient(115deg, rgba(82,163,121,.16) 0 40px, rgba(19,26,22,.4) 40px 80px),
+    linear-gradient(160deg, #16261D, #0B0F0D);
+  border:1px solid var(--line);
+}
+.about-visual .glow{position:absolute; width:70%; height:70%; top:-15%; right:-15%; background:radial-gradient(circle, rgba(231,162,59,.35), transparent 70%); filter:blur(10px);}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;} .about-visual{order:-1; aspect-ratio:16/9;}}
+
+/* ============ SPORTS CATEGORIES ============ */
+.sports-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line);}
+.sport-card{
+  position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--bg-2); display:flex; flex-direction:column; justify-content:flex-end; padding:28px;
+}
+.sport-card .sbg{
+  position:absolute; inset:0; transition:transform .6s cubic-bezier(.2,.8,.2,1); opacity:.9;
+}
+.sport-card:hover .sbg{transform:scale(1.08);}
+.sport-card .sshade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,15,13,.1) 20%, rgba(11,15,13,.92) 100%);}
+.sport-card h3{position:relative; font-size:22px; text-transform:uppercase; margin-bottom:8px;}
+.sport-card p{position:relative; color:var(--gray); font-size:14px; max-width:24ch;}
+.sport-card .snum{position:relative; font-size:12px; color:var(--turf-bright); font-weight:600; margin-bottom:auto; align-self:flex-start;}
+@media(max-width:900px){.sports-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.sports-grid{grid-template-columns:1fr;}}
+
+/* ============ EXPERIENCE ============ */
+.exp{background:var(--bg-1); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.exp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+.exp-item{background:var(--bg-1); padding:40px 32px; transition:background .3s;}
+.exp-item:hover{background:var(--bg-2);}
+.exp-item .icon{width:38px; height:38px; color:var(--turf-bright); margin-bottom:22px;}
+.exp-item h4{font-size:18px; text-transform:uppercase; margin-bottom:10px; letter-spacing:.01em;}
+.exp-item p{color:var(--gray); font-size:14.5px;}
+@media(max-width:860px){.exp-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.exp-grid{grid-template-columns:1fr;}}
+
+/* ============ CFL SECTION ============ */
+.cfl{
+  padding:140px 0; position:relative; overflow:hidden;
+  background:linear-gradient(180deg, #0B0F0D, #10221A 50%, #0B0F0D);
+  text-align:center;
+}
+.cfl-glow{position:absolute; top:0; left:50%; transform:translateX(-50%); width:900px; height:500px; background:radial-gradient(ellipse, rgba(231,162,59,.18), transparent 70%); pointer-events:none;}
+.cfl-inner{position:relative; max-width:760px; margin:0 auto;}
+.cfl h2{font-size:clamp(30px,5vw,50px); text-transform:uppercase; margin-bottom:8px;}
+.cfl .cfl-year{font-family:var(--font-d); font-size:clamp(60px,12vw,140px); font-weight:700; color:transparent; -webkit-text-stroke:1.5px rgba(244,245,241,.25); line-height:1; margin:18px 0;}
+.cfl p{color:var(--gray); font-size:17px; max-width:56ch; margin:0 auto 36px;}
+.cfl-stats{display:flex; justify-content:center; gap:56px; margin:44px 0; flex-wrap:wrap;}
+.cfl-stat b{display:block; font-family:var(--font-d); font-size:38px; color:var(--turf-bright);}
+.cfl-stat span{font-size:13px; color:var(--gray); text-transform:uppercase; letter-spacing:.06em;}
+
+/* ============ EVENT HOSTING ============ */
+.host-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+.host-list{display:grid; grid-template-columns:1fr 1fr; gap:14px 24px;}
+.host-list li{list-style:none; display:flex; align-items:center; gap:12px; color:var(--gray); font-size:15px; padding:12px 0; border-bottom:1px solid var(--line);}
+.host-list li svg{width:16px; height:16px; color:var(--turf-bright); flex-shrink:0;}
+@media(max-width:860px){.host-grid{grid-template-columns:1fr;}}
+@media(max-width:460px){.host-list{grid-template-columns:1fr;}}
+
+/* ============ LOCATION ============ */
+.loc{background:var(--bg-1); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.loc-grid{display:grid; grid-template-columns:1fr 1.1fr; gap:0; border:1px solid var(--line);}
+.loc-info{padding:56px 48px; display:flex; flex-direction:column; justify-content:center;}
+.loc-info p{color:var(--gray); font-size:16px; margin:18px 0 30px; max-width:38ch;}
+.loc-map{min-height:420px;}
+.loc-map iframe{width:100%; height:100%; min-height:420px; border:0; filter:grayscale(.3) contrast(1.05);}
+@media(max-width:860px){.loc-grid{grid-template-columns:1fr;} .loc-info{padding:48px 28px;}}
+
+/* ============ FINAL CTA ============ */
+.final-cta{
+  padding:150px 0; text-align:center; position:relative; overflow:hidden;
+  background:radial-gradient(1000px 500px at 50% 100%, rgba(46,107,76,.3), transparent 70%), var(--bg);
+  border-top:1px solid var(--line);
+}
+.final-cta h2{font-size:clamp(36px,7vw,72px); text-transform:uppercase; margin-bottom:18px;}
+.final-cta p.sub{color:var(--gray); font-size:19px; margin-bottom:44px;}
+.final-cta .btns{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:40px;}
+.final-cta .phone{font-family:var(--font-d); font-size:24px; font-weight:600;}
+.final-cta .phone a{color:var(--turf-bright);}
+
+/* ============ FOOTER ============ */
+footer{background:var(--bg-1); border-top:1px solid var(--line); padding:72px 0 32px;}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:48px; margin-bottom:56px;}
+.foot-brand p{color:var(--gray); font-size:14.5px; margin-top:14px; max-width:34ch;}
+.foot-col h5{font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--gray); margin-bottom:18px;}
+.foot-col a, .foot-col p{display:block; color:var(--gray); font-size:14.5px; margin-bottom:12px; transition:color .2s;}
+.foot-col a:hover{color:var(--white);}
+.foot-social{display:flex; gap:12px; margin-top:18px;}
+.foot-social a{width:36px; height:36px; border:1px solid var(--line); border-radius:100px; display:flex; align-items:center; justify-content:center;}
+.foot-social a:hover{border-color:var(--turf-bright); color:var(--turf-bright);}
+.foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:28px; border-top:1px solid var(--line); font-size:13px; color:var(--gray-dim); flex-wrap:wrap; gap:12px;}
+.foot-bottom button{color:var(--gray-dim); font-size:13px; text-decoration:underline; text-underline-offset:3px;}
+.foot-bottom button:hover{color:var(--gray);}
+@media(max-width:768px){.foot-grid{grid-template-columns:1fr; gap:36px;}}
+
+/* ============ MODAL ============ */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(6,9,7,.75); backdrop-filter:blur(6px); z-index:500;
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--bg-1); border:1px solid var(--line); border-radius:6px; width:100%; max-width:640px;
+  max-height:90vh; display:flex; flex-direction:column; overflow:hidden;
+}
+.modal-head{padding:26px 28px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between;}
+.modal-head h3{font-size:19px; text-transform:uppercase;}
+.modal-close{width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:100px; color:var(--gray);}
+.modal-close:hover{background:var(--elev); color:var(--white);}
+.modal-steps{display:flex; gap:6px; padding:18px 28px 0;}
+.modal-steps .dot{flex:1; height:3px; background:var(--line); border-radius:10px; transition:background .3s;}
+.modal-steps .dot.active, .modal-steps .dot.done{background:var(--turf-bright);}
+.modal-body{padding:26px 28px 30px; overflow-y:auto;}
+.modal-foot{padding:20px 28px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px;}
+
+.step-label{font-size:12.5px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; color:var(--turf-bright); margin-bottom:6px;}
+.step-title{font-size:22px; margin-bottom:22px;}
+
+/* calendar */
+.cal-nav{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+.cal-nav button{width:32px; height:32px; border:1px solid var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center;}
+.cal-nav button:hover{border-color:var(--turf-bright);}
+.cal-nav .month{font-family:var(--font-d); font-weight:600; font-size:16px;}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px;}
+.cal-dow{text-align:center; font-size:11px; color:var(--gray-dim); font-weight:600; padding-bottom:6px; text-transform:uppercase;}
+.daycell{
+  aspect-ratio:1; border:1px solid var(--line); border-radius:4px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; font-size:14px; gap:4px; background:var(--bg-2);
+  transition:border-color .2s, background .2s;
+}
+.daycell.empty{border:none; background:none;}
+.daycell.past{opacity:.28; pointer-events:none;}
+.daycell:not(.past):not(.empty):hover{border-color:var(--turf-bright);}
+.daycell.selected{border-color:var(--turf-bright); background:rgba(82,163,121,.16);}
+.daycell .dot-status{width:6px; height:6px; border-radius:100px;}
+.dot-green{background:var(--turf-bright);}
+.dot-amber{background:var(--amber);}
+.dot-red{background:var(--red);}
+.cal-legend{display:flex; gap:18px; margin-top:18px; flex-wrap:wrap; font-size:12.5px; color:var(--gray);}
+.cal-legend span{display:inline-flex; align-items:center; gap:6px;}
+.cal-legend i{width:8px; height:8px; border-radius:100px; display:inline-block;}
+
+.slot-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.slot{
+  border:1px solid var(--line); border-radius:4px; padding:16px; text-align:left; font-size:14.5px; font-weight:500;
+  background:var(--bg-2); display:flex; flex-direction:column; gap:6px;
+}
+.slot .status{font-size:11.5px; color:var(--gray); text-transform:uppercase; letter-spacing:.05em;}
+.slot:not(:disabled):hover{border-color:var(--turf-bright);}
+.slot.selected{border-color:var(--turf-bright); background:rgba(82,163,121,.16);}
+.slot:disabled{opacity:.35; cursor:not-allowed;}
+@media(max-width:480px){.slot-grid{grid-template-columns:1fr;}}
+
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.form-field{display:flex; flex-direction:column; gap:7px;}
+.form-field.full{grid-column:1/-1;}
+.form-field label{font-size:12.5px; font-weight:600; color:var(--gray); text-transform:uppercase; letter-spacing:.05em;}
+.form-field input, .form-field select{
+  background:var(--bg-2); border:1px solid var(--line); color:var(--white); padding:13px 14px; border-radius:4px; font-size:15px;
+}
+.form-field input:focus, .form-field select:focus{border-color:var(--turf-bright); outline:none;}
+.field-err{color:var(--red); font-size:12px; min-height:14px;}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr;}}
+
+.review-row{display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
+.review-row span:first-child{color:var(--gray);}
+.review-row span:last-child{font-weight:500; text-align:right;}
+
+.success-box{text-align:center; padding:20px 0 6px;}
+.success-icon{width:64px; height:64px; border-radius:100px; background:rgba(82,163,121,.15); display:flex; align-items:center; justify-content:center; margin:0 auto 22px; color:var(--turf-bright);}
+.success-box h3{font-size:22px; margin-bottom:12px; text-transform:none;}
+.success-box p{color:var(--gray); font-size:15px; max-width:38ch; margin:0 auto;}
+
+/* ============ ADMIN ============ */
+#adminView{display:none;}
+#adminView.open{display:block;}
+#siteView.hidden{display:none;}
+.admin-shell{min-height:100vh; background:var(--bg);}
+.admin-top{border-bottom:1px solid var(--line); padding:20px 0; position:sticky; top:0; background:rgba(11,15,13,.92); backdrop-filter:blur(10px); z-index:50;}
+.admin-top .wrap{display:flex; align-items:center; justify-content:space-between;}
+.admin-body{padding:44px 0 90px;}
+.admin-tabs{display:flex; gap:6px; margin-bottom:36px; border-bottom:1px solid var(--line); overflow-x:auto;}
+.admin-tab{padding:12px 4px; margin-right:28px; font-size:14.5px; font-weight:500; color:var(--gray); border-bottom:2px solid transparent; white-space:nowrap;}
+.admin-tab.active{color:var(--white); border-color:var(--turf-bright);}
+.stat-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:44px;}
+.stat-card{background:var(--bg-1); border:1px solid var(--line); border-radius:5px; padding:22px;}
+.stat-card b{display:block; font-family:var(--font-d); font-size:30px;}
+.stat-card span{font-size:12.5px; color:var(--gray); text-transform:uppercase; letter-spacing:.04em;}
+@media(max-width:1000px){.stat-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+
+.admin-panel{display:none;}
+.admin-panel.active{display:block;}
+
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:5px;}
+table{width:100%; border-collapse:collapse; min-width:820px;}
+th{text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--gray); padding:14px 16px; border-bottom:1px solid var(--line); background:var(--bg-1);}
+td{padding:14px 16px; border-bottom:1px solid var(--line); font-size:14.5px; background:var(--bg-1);}
+tr:last-child td{border-bottom:none;}
+.badge{display:inline-flex; padding:5px 11px; border-radius:100px; font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.03em;}
+.badge-pending{background:rgba(231,162,59,.15); color:var(--amber);}
+.badge-approved{background:rgba(82,163,121,.15); color:var(--turf-bright);}
+.badge-rejected{background:rgba(196,87,75,.15); color:var(--red);}
+.badge-cancelled{background:rgba(148,160,153,.15); color:var(--gray);}
+.row-actions{display:flex; gap:8px;}
+.mini-btn{padding:7px 12px; font-size:12.5px; font-weight:600; border-radius:4px; border:1px solid var(--line);}
+.mini-btn.approve:hover{border-color:var(--turf-bright); color:var(--turf-bright);}
+.mini-btn.reject:hover{border-color:var(--red); color:var(--red);}
+.mini-btn.cancel:hover{border-color:var(--gray); color:var(--white);}
+.empty-state{padding:70px 20px; text-align:center; color:var(--gray); border:1px dashed var(--line); border-radius:6px;}
+
+.admin-cal-wrap{max-width:520px;}
+.admin-form{background:var(--bg-1); border:1px solid var(--line); border-radius:6px; padding:28px; max-width:640px;}
+.admin-form h4{font-size:17px; margin-bottom:20px;}
+
+.login-screen{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;}
+.login-box{width:100%; max-width:380px; background:var(--bg-1); border:1px solid var(--line); border-radius:6px; padding:40px 32px; text-align:center;}
+.login-box h3{font-size:20px; margin-bottom:8px;}
+.login-box p{color:var(--gray); font-size:14px; margin-bottom:26px;}
+.login-box input{width:100%; margin-bottom:14px;}
+.login-err{color:var(--red); font-size:13px; min-height:18px; margin-bottom:6px;}
+
+.day-detail{margin-top:20px; padding:18px; border:1px solid var(--line); border-radius:5px; background:var(--bg-1); font-size:14px;}
+.day-detail b{display:block; margin-bottom:10px; font-family:var(--font-d); font-size:15px;}
+.day-detail .drow{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); color:var(--gray);}
+.day-detail .drow:last-child{border-bottom:none;}
+
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+@media(prefers-reduced-motion: reduce){*{transition:none !important; animation:none !important;}}
+</style>
+</head>
+<body>
+
+<!-- ======================= SITE VIEW ======================= -->
+<div id="siteView">
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#52A379" stroke-width="1.6"/><path d="M20 6 L20 12 M20 28 L20 34 M6 20 L12 20 M28 20 L34 20" stroke="#52A379" stroke-width="1.6"/><circle cx="20" cy="20" r="7" fill="#52A379" fill-opacity=".18" stroke="#52A379" stroke-width="1.4"/></svg>
+      <div>SWADESH ARENA<small>SWADESH PROPERTIES LTD.</small></div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#events">Events</a>
+      <a href="#location">Location</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn btn-ghost" onclick="openBooking()">Check Availability</button>
+      <button class="hamburger" id="hamBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#facilities" onclick="closeMobile()">Facilities</a>
+  <a href="#events" onclick="closeMobile()">Events</a>
+  <a href="#location" onclick="closeMobile()">Location</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <button class="btn btn-primary" onclick="closeMobile(); openBooking();">Check Availability</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-beams" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="beam1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F5F1" stop-opacity=".22"/><stop offset="1" stop-color="#F4F5F1" stop-opacity="0"/></linearGradient>
+    </defs>
+    <polygon points="120,0 260,0 520,700 260,700" fill="url(#beam1)"/>
+    <polygon points="1050,0 1190,0 900,700 700,700" fill="url(#beam1)"/>
+    <polygon points="600,0 700,0 760,650 560,650" fill="url(#beam1)" opacity=".6"/>
+  </svg>
+  <div class="hero-turf"></div>
+  <div class="hero-vignette"></div>
+  <div class="wrap hero-content">
+    <span class="hero-loc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      300ft Purbachal Express Highway, Dhaka
+    </span>
+    <h1>Where the <span>Game</span><br>Comes Alive</h1>
+    <p class="sub">Swadesh Arena — a premium sports and entertainment destination in Dhaka, built for football, cricket, basketball, badminton and the moments that bring people together.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" onclick="openBooking()">Check Availability</button>
+      <a href="#about" class="btn btn-ghost">Explore the Arena</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK BOOKING BAR -->
+<section class="quickbook">
+  <div class="wrap">
+    <form class="qb-inner" id="quickForm" novalidate>
+      <div class="qb-field">
+        <label for="qbDate">Select Date</label>
+        <input type="date" id="qbDate" required>
+      </div>
+      <div class="qb-field">
+        <label for="qbVenue">Venue / Activity</label>
+        <select id="qbVenue" required>
+          <option value="">Choose one</option>
+          <option>Football</option><option>Cricket</option><option>Basketball</option>
+          <option>Badminton</option><option>Corporate / Community Event</option><option>Concert / Cultural Program</option>
+        </select>
+      </div>
+      <div class="qb-field">
+        <label for="qbTime">Preferred Time</label>
+        <select id="qbTime" required><option value="">Select date first</option></select>
+      </div>
+      <div class="qb-field">
+        <label for="qbName">Name</label>
+        <input type="text" id="qbName" placeholder="Full name" required>
+      </div>
+      <div class="qb-field">
+        <label for="qbPhone">Phone Number</label>
+        <input type="tel" id="qbPhone" placeholder="01XXXXXXXXX" required>
+      </div>
+      <div class="qb-field">
+        <label for="qbEmail">Gmail / Email</label>
+        <input type="email" id="qbEmail" placeholder="you@gmail.com" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Request Booking</button>
+      <div class="qb-err" id="qbError" style="grid-column:1/-1;"></div>
+      <div class="qb-msg" id="qbSuccess">Your booking request has been received. Our team will contact you to confirm availability.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section-pad" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow">About the Arena</span>
+      <h2 style="font-size:clamp(30px,4.5vw,44px); text-transform:uppercase; margin-bottom:22px;">Built for the Moments That Matter</h2>
+      <p>Swadesh Arena is more than a sports ground — it's a destination where football, basketball, badminton and cricket meet concerts, cultural programs and community life, all under one roof in Dhaka.</p>
+      <p>Every corner is designed around the people who use it: players who need a serious playing surface, spectators who want a comfortable place to watch, and organisers who need a venue that can carry a big occasion.</p>
+      <div class="about-tags">
+        <span class="tag">Football</span><span class="tag">Cricket</span><span class="tag">Basketball</span>
+        <span class="tag">Badminton</span><span class="tag">Concerts</span><span class="tag">Cultural Events</span><span class="tag">Community Gatherings</span>
+      </div>
+    </div>
+    <div class="about-visual"><div class="glow"></div></div>
+  </div>
+</section>
+
+<!-- SPORTS CATEGORIES -->
+<section class="section-pad" id="facilities">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Sports at Swadesh Arena</span>
+      <h2>Four Games. One Arena.</h2>
+    </div>
+  </div>
+  <div class="sports-grid">
+    <div class="sport-card">
+      <div class="sbg" style="background:linear-gradient(155deg,#1B3B29,#0B0F0D 75%);"></div>
+      <div class="sshade"></div>
+      <span class="snum">01</span>
+      <h3>Football</h3>
+      <p>Professional-quality turf in a stadium-style environment.</p>
+    </div>
+    <div class="sport-card">
+      <div class="sbg" style="background:linear-gradient(155deg,#2C3A1F,#0B0F0D 75%);"></div>
+      <div class="sshade"></div>
+      <span class="snum">02</span>
+      <h3>Cricket</h3>
+      <p>A dedicated environment for cricket activities and events.</p>
+    </div>
+    <div class="sport-card">
+      <div class="sbg" style="background:linear-gradient(155deg,#3A2A17,#0B0F0D 75%);"></div>
+      <div class="sshade"></div>
+      <span class="snum">03</span>
+      <h3>Basketball</h3>
+      <p>Modern facilities for competitive and recreational play.</p>
+    </div>
+    <div class="sport-card">
+      <div class="sbg" style="background:linear-gradient(155deg,#1E2C3A,#0B0F0D 75%);"></div>
+      <div class="sshade"></div>
+      <span class="snum">04</span>
+      <h3>Badminton</h3>
+      <p>A suitable space for badminton activities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARENA EXPERIENCE -->
+<section class="exp section-pad">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Arena Experience</span>
+      <h2>What's Waiting Inside</h2>
+    </div>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      <h4>High-Quality Turf</h4>
+      <p>A professionally maintained playing surface designed for an excellent sporting experience.</p>
+    </div>
+    <div class="exp-item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.5"/></svg>
+      <h4>Modern Lighting</h4>
+      <p>Modern lighting designed to support sporting events and evening activities.</p>
+    </div>
+    <div class="exp-item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+      <h4>VIP Lounges</h4>
+      <p>Premium viewing and hospitality spaces.</p>
+    </div>
+    <div class="exp-item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3h16l-1.5 9a3 3 0 0 1-3 2.5h-7a3 3 0 0 1-3-2.5L4 3z"/><path d="M8 21h8M12 14.5V21"/></svg>
+      <h4>Food &amp; Beverage</h4>
+      <p>Convenient food and refreshment facilities.</p>
+    </div>
+    <div class="exp-item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10M2 20h20M6 14h12"/></svg>
+      <h4>Spacious Seating</h4>
+      <p>Comfortable viewing areas with seating designed for spectators.</p>
+    </div>
+    <div class="exp-item">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M8 13h3M8 16h5"/></svg>
+      <h4>Parking</h4>
+      <p>Ample parking and convenient accessibility from the highway.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CFL -->
+<section class="cfl" id="events">
+  <div class="cfl-glow"></div>
+  <div class="wrap cfl-inner">
+    <span class="eyebrow" style="justify-content:center;">A Stage for Big Moments</span>
+    <h2>Celebrity Football League</h2>
+    <div class="cfl-year">2024</div>
+    <p>Swadesh Arena hosted the Celebrity Football League 2024, bringing together eight teams made up of celebrities from film, music and sports for a night the arena won't forget.</p>
+    <div class="cfl-stats">
+      <div class="cfl-stat"><b>8</b><span>Teams</span></div>
+      <div class="cfl-stat"><b>2024</b><span>Season</span></div>
+      <div class="cfl-stat"><b>3</b><span>Industries</span></div>
+    </div>
+    <button class="btn btn-primary" onclick="openBooking()">Host Your Event Here</button>
+  </div>
+</section>
+
+<!-- EVENT HOSTING -->
+<section class="section-pad">
+  <div class="wrap host-grid">
+    <div>
+      <span class="eyebrow">More Than a Sports Venue</span>
+      <h2 style="font-size:clamp(30px,4.5vw,44px); text-transform:uppercase; margin-bottom:20px;">One Arena, Every Occasion</h2>
+      <p style="color:var(--gray); font-size:16px; margin-bottom:30px; max-width:44ch;">From match days to milestone events, Swadesh Arena adapts to what you're planning.</p>
+      <button class="btn btn-ghost" onclick="openBooking()">Plan Your Event</button>
+    </div>
+    <ul class="host-list">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Football matches</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Cricket events</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Basketball</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Badminton</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Corporate events</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Concerts</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Cultural programs</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Community events</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Tournaments</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Private sporting events</li>
+    </ul>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="loc" id="location">
+  <div class="wrap" style="padding-top:100px; padding-bottom:100px;">
+    <div class="loc-grid">
+      <div class="loc-info">
+        <span class="eyebrow">Find Your Way to the Arena</span>
+        <h2 style="font-size:clamp(26px,4vw,36px); text-transform:uppercase;">Getting Here</h2>
+        <p>Road 8, Swadesh Shornali Abashon, 300ft Purbachal Express Highway, Dhaka, Bangladesh — easily accessible directly from the highway.</p>
+        <a class="btn btn-primary" style="align-self:flex-start;" href="https://www.google.com/maps/search/?api=1&query=Swadesh+Arena+300ft+Purbachal+Express+Highway+Dhaka" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+      <div class="loc-map">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Purbachal+Express+Highway+Dhaka+Bangladesh&output=embed" title="Map to Swadesh Arena"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <div class="wrap">
+    <h2>Your Game.<br>Your Event.<br>Your Arena.</h2>
+    <p class="sub">Experience Swadesh Arena.</p>
+    <div class="btns">
+      <button class="btn btn-primary" onclick="openBooking()">Check Availability</button>
+      <a class="btn btn-ghost" href="tel:+8801817040504">Contact Us</a>
+    </div>
+    <div class="phone"><a href="tel:+8801817040504">+880 1817-040504</a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><svg class="logo-mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#52A379" stroke-width="1.6"/><circle cx="20" cy="20" r="7" fill="#52A379" fill-opacity=".18" stroke="#52A379" stroke-width="1.4"/></svg><div>SWADESH ARENA</div></div>
+        <p>Swadesh Properties Limited. Road 8, Swadesh Shornali Abashon, 300ft Purbachal Express Highway, Dhaka, Bangladesh.</p>
+        <p>+880 1817-040504 &nbsp;·&nbsp; info@swadesharena.com</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Quick Links</h5>
+        <a href="#">Home</a><a href="#about">About</a><a href="#facilities">Facilities</a>
+        <a href="#events">Events</a><a href="#" onclick="openBooking(); return false;">Availability</a><a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Venue</h5>
+        <p>Road 8, Swadesh Shornali Abashon</p>
+        <p>300ft Purbachal Express Highway</p>
+        <p>Dhaka, Bangladesh</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Swadesh Properties Limited. All rights reserved.</span>
+      <button onclick="openAdminLogin()">Admin</button>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /siteView -->
+
+<!-- ======================= BOOKING MODAL ======================= -->
+<div class="modal-overlay" id="bookingOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">Check Availability</h3>
+      <button class="modal-close" onclick="closeBooking()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-steps"><div class="dot" id="dot1"></div><div class="dot" id="dot2"></div><div class="dot" id="dot3"></div><div class="dot" id="dot4"></div><div class="dot" id="dot5"></div></div>
+    <div class="modal-body" id="modalBody"><!-- injected --></div>
+    <div class="modal-foot" id="modalFoot"><!-- injected --></div>
+  </div>
+</div>
+
+<!-- ======================= ADMIN LOGIN ======================= -->
+<div class="modal-overlay" id="adminLoginOverlay">
+  <div class="login-screen" style="min-height:auto;">
+    <div class="login-box">
+      <h3>Admin Sign In</h3>
+      <p>Prototype gate for this demo dashboard. Not production authentication.</p>
+      <input type="password" id="adminPass" placeholder="Admin password">
+      <div class="login-err" id="adminLoginErr"></div>
+      <button class="btn btn-primary btn-block" onclick="tryAdminLogin()">Sign In</button>
+      <button class="btn btn-ghost btn-block" style="margin-top:10px;" onclick="closeAdminLogin()">Cancel</button>
+      <p style="margin-top:16px; font-size:12px; color:var(--gray-dim);">Demo password: swadesh2026</p>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= ADMIN VIEW ======================= -->
+<div id="adminView">
+  <div class="admin-shell">
+    <div class="admin-top">
+      <div class="wrap">
+        <div class="logo">SWADESH ARENA <small style="margin-left:8px; text-transform:uppercase; color:var(--gray);">Admin Dashboard</small></div>
+        <button class="btn btn-ghost" onclick="exitAdmin()">Exit to Site</button>
+      </div>
+    </div>
+    <div class="admin-body wrap">
+
+      <div class="stat-grid" id="statGrid"></div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-panel="panelBookings" onclick="switchAdminTab(this)">Bookings</button>
+        <button class="admin-tab" data-panel="panelCalendar" onclick="switchAdminTab(this)">Calendar</button>
+        <button class="admin-tab" data-panel="panelManual" onclick="switchAdminTab(this)">Add / Block</button>
+      </div>
+
+      <div class="admin-panel active" id="panelBookings">
+        <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+          <button class="mini-btn" data-f="all" onclick="setBookingFilter(this)" style="border-color:var(--turf-bright); color:var(--turf-bright);">All</button>
+          <button class="mini-btn" data-f="pending" onclick="setBookingFilter(this)">Pending</button>
+          <button class="mini-btn" data-f="approved" onclick="setBookingFilter(this)">Approved</button>
+          <button class="mini-btn" data-f="rejected" onclick="setBookingFilter(this)">Rejected</button>
+          <button class="mini-btn" data-f="cancelled" onclick="setBookingFilter(this)">Cancelled</button>
+        </div>
+        <div id="bookingsTableWrap"></div>
+      </div>
+
+      <div class="admin-panel" id="panelCalendar">
+        <div class="admin-cal-wrap">
+          <div class="cal-nav">
+            <button onclick="adminCalNav(-1)" aria-label="Previous month">‹</button>
+            <span class="month" id="adminCalMonth"></span>
+            <button onclick="adminCalNav(1)" aria-label="Next month">›</button>
+          </div>
+          <div class="cal-grid" id="adminCalGrid"></div>
+          <div class="cal-legend">
+            <span><i style="background:var(--turf-bright)"></i>Available</span>
+            <span><i style="background:var(--amber)"></i>Pending</span>
+            <span><i style="background:var(--red)"></i>Booked / Blocked</span>
+          </div>
+          <div class="day-detail" id="adminDayDetail" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panelManual">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+          <div class="admin-form">
+            <h4>Add Manual Booking</h4>
+            <div class="form-grid">
+              <div class="form-field full"><label>Name</label><input id="mName" type="text"></div>
+              <div class="form-field"><label>Phone</label><input id="mPhone" type="tel"></div>
+              <div class="form-field"><label>Email</label><input id="mEmail" type="email"></div>
+              <div class="form-field"><label>Date</label><input id="mDate" type="date"></div>
+              <div class="form-field"><label>Time Slot</label><select id="mSlot"></select></div>
+              <div class="form-field full"><label>Activity</label>
+                <select id="mActivity"><option>Football</option><option>Cricket</option><option>Basketball</option><option>Badminton</option><option>Corporate / Community Event</option><option>Concert / Cultural Program</option></select>
+              </div>
+            </div>
+            <div class="field-err" id="mErr"></div>
+            <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="addManualBooking()">Add as Approved Booking</button>
+          </div>
+          <div class="admin-form">
+            <h4>Block a Date / Slot</h4>
+            <div class="form-grid">
+              <div class="form-field full"><label>Date</label><input id="bDate" type="date"></div>
+              <div class="form-field full"><label>Slot</label>
+                <select id="bSlot"><option value="all">Entire day</option></select>
+              </div>
+            </div>
+            <div class="field-err" id="bErr"></div>
+            <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="addBlock()">Block Date / Slot</button>
+            <h4 style="margin-top:28px;">Currently Blocked</h4>
+            <div id="blockedList" style="font-size:14px; color:var(--gray);"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA LAYER — uses window.storage as a shared prototype "DB"
+   Key: bookings-all (shared)  -> JSON array of booking objects
+   Key: blocked-dates (shared) -> JSON object { "YYYY-MM-DD": ["all"] or ["slot label", ...] }
+   ============================================================ */
+const TIME_SLOTS = ["9:00 AM – 11:00 AM","11:00 AM – 1:00 PM","1:00 PM – 3:00 PM","3:00 PM – 5:00 PM","5:00 PM – 7:00 PM","7:00 PM – 9:00 PM"];
+let BOOKINGS = [];
+let BLOCKED = {};
+let dataReady = false;
+
+async function loadData(){
+  try{ const r = await window.storage.get('bookings-all', true); BOOKINGS = r ? JSON.parse(r.value) : []; }
+  catch(e){ BOOKINGS = []; }
+  try{ const r = await window.storage.get('blocked-dates', true); BLOCKED = r ? JSON.parse(r.value) : {}; }
+  catch(e){ BLOCKED = {}; }
+  dataReady = true;
+}
+async function saveBookings(){ try{ await window.storage.set('bookings-all', JSON.stringify(BOOKINGS), true); }catch(e){ console.error('save bookings failed', e); } }
+async function saveBlocked(){ try{ await window.storage.set('blocked-dates', JSON.stringify(BLOCKED), true); }catch(e){ console.error('save blocked failed', e); } }
+
+function todayISO(){ const d=new Date(); d.setHours(0,0,0,0); return d.toISOString().slice(0,10); }
+function fmtDate(iso){
+  const d = new Date(iso+'T00:00:00');
+  return d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric'});
+}
+
+function slotsForDate(iso){
+  const blockedSlots = BLOCKED[iso] || [];
+  const isAllBlocked = blockedSlots.includes('all');
+  return TIME_SLOTS.map(slot=>{
+    const approvedTaken = BOOKINGS.some(b=> b.date===iso && b.time===slot && b.status==='approved');
+    const blocked = isAllBlocked || blockedSlots.includes(slot);
+    return { slot, unavailable: approvedTaken || blocked };
+  });
+}
+function dateStatus(iso){ // for customer-facing calendar: green/amber/red based on approved+blocked only
+  const s = slotsForDate(iso);
+  const unavailCount = s.filter(x=>x.unavailable).length;
+  if(unavailCount===0) return 'green';
+  if(unavailCount===s.length) return 'red';
+  return 'amber';
+}
+function dateStatusAdmin(iso){ // admin: also factors pending requests as amber marker
+  const base = dateStatus(iso);
+  if(base==='red') return 'red';
+  const hasPending = BOOKINGS.some(b=> b.date===iso && b.status==='pending');
+  if(hasPending) return 'amber';
+  return base;
+}
+
+/* ============================================================
+   NAV / SCROLL
+   ============================================================ */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', ()=>{ header.classList.toggle('solid', window.scrollY>40); });
+const hamBtn = document.getElementById('hamBtn');
+const mobilePanel = document.getElementById('mobilePanel');
+hamBtn.addEventListener('click', ()=> mobilePanel.classList.toggle('open'));
+function closeMobile(){ mobilePanel.classList.remove('open'); }
+
+/* ============================================================
+   QUICK BOOK WIDGET
+   ============================================================ */
+const qbDate = document.getElementById('qbDate');
+const qbTime = document.getElementById('qbTime');
+qbDate.min = todayISO();
+qbDate.addEventListener('change', ()=>{
+  const iso = qbDate.value;
+  qbTime.innerHTML = '';
+  if(!iso){ qbTime.innerHTML = '<option value="">Select date first</option>'; return; }
+  const slots = slotsForDate(iso);
+  qbTime.innerHTML = '<option value="">Select a time</option>' + slots.map(s=>
+    `<option value="${s.slot}" ${s.unavailable?'disabled':''}>${s.slot}${s.unavailable?' — unavailable':''}</option>`).join('');
+});
+
+document.getElementById('quickForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const errEl = document.getElementById('qbError');
+  errEl.textContent = '';
+  const name = document.getElementById('qbName').value.trim();
+  const phone = document.getElementById('qbPhone').value.trim();
+  const email = document.getElementById('qbEmail').value.trim();
+  const date = qbDate.value;
+  const activity = document.getElementById('qbVenue').value;
+  const time = qbTime.value;
+
+  const v = validateBookingFields({name, phone, email, date, time, activity});
+  if(v){ errEl.textContent = v; return; }
+
+  await submitBooking({name, phone, email, date, time, activity});
+  document.getElementById('quickForm').style.display = 'none';
+  document.getElementById('qbSuccess').classList.add('show');
+});
+
+function validateBookingFields({name, phone, email, date, time, activity}){
+  if(!name || name.length<2) return 'Please enter your full name.';
+  if(!/^(?:\+?880|0)1[3-9]\d{8}$/.test(phone.replace(/[\s-]/g,''))) return 'Enter a valid Bangladesh phone number (e.g. 01XXXXXXXXX).';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Enter a valid email address.';
+  if(!date) return 'Please select a date.';
+  if(date < todayISO()) return 'Please select a date in the future.';
+  if(!activity) return 'Please select a venue or activity.';
+  if(!time) return 'Please select a time slot.';
+  const slots = slotsForDate(date);
+  const chosen = slots.find(s=>s.slot===time);
+  if(chosen && chosen.unavailable) return 'That time slot just became unavailable — please pick another.';
+  return null;
+}
+
+async function submitBooking({name, phone, email, date, time, activity}){
+  const booking = {
+    id: 'bk_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
+    name, phone, email, date, time, activity,
+    submittedAt: new Date().toISOString(),
+    status: 'pending'
+  };
+  BOOKINGS.push(booking);
+  await saveBookings();
+  return booking;
+}
+
+/* ============================================================
+   BOOKING MODAL — 5 step flow
+   ============================================================ */
+const overlay = document.getElementById('bookingOverlay');
+const modalBody = document.getElementById('modalBody');
+const modalFoot = document.getElementById('modalFoot');
+let mState = { step:1, calMonth:new Date(), date:null, time:null, name:'', phone:'', email:'', activity:'' };
+
+function openBooking(){
+  mState = { step:1, calMonth:new Date(), date:null, time:null, name:'', phone:'', email:'', activity:'' };
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  renderModal();
+}
+function closeBooking(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeBooking(); });
+
+function updateDots(){
+  for(let i=1;i<=5;i++){
+    const d = document.getElementById('dot'+i);
+    d.classList.remove('active','done');
+    if(i<mState.step) d.classList.add('done');
+    if(i===mState.step) d.classList.add('active');
+  }
+}
+
+function renderModal(){
+  updateDots();
+  document.getElementById('modalTitle').textContent =
+    mState.step===5 ? 'Request Submitted' : 'Check Availability';
+  if(mState.step===1) renderStepDate();
+  else if(mState.step===2) renderStepTime();
+  else if(mState.step===3) renderStepInfo();
+  else if(mState.step===4) renderStepReview();
+  else renderStepDone();
+}
+
+function buildCalendarHTML(month, selectedISO, onPickName){
+  const y = month.getFullYear(), m = month.getMonth();
+  const first = new Date(y,m,1);
+  const startDow = first.getDay();
+  const daysInMonth = new Date(y,m+1,0).getDate();
+  const monthLabel = month.toLocaleDateString('en-US',{month:'long', year:'numeric'});
+  let cells = '';
+  const dows = ['S','M','T','W','T','F','S'];
+  let dowRow = dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=0;i<startDow;i++) cells += '<div class="daycell empty"></div>';
+  for(let day=1; day<=daysInMonth; day++){
+    const iso = `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const isPast = iso < todayISO();
+    const status = dateStatus(iso);
+    const dotClass = status==='green'?'dot-green':status==='amber'?'dot-amber':'dot-red';
+    const selected = iso===selectedISO ? 'selected' : '';
+    cells += `<button type="button" class="daycell ${isPast?'past':''} ${selected}" ${isPast?'tabindex="-1"':''}
+      onclick="${isPast?'':`${onPickName}('${iso}')`}" aria-label="${iso}, ${status==='green'?'Available':status==='amber'?'Limited availability':'Fully booked'}">
+      <span>${day}</span><span class="dot-status ${dotClass}"></span>
+    </button>`;
+  }
+  return `<div class="cal-nav">
+      <button type="button" aria-label="Previous month" onclick="${onPickName}_navPrev()">‹</button>
+      <span class="month">${monthLabel}</span>
+      <button type="button" aria-label="Next month" onclick="${onPickName}_navNext()">›</button>
+    </div>
+    <div class="cal-grid">${dowRow}${cells}</div>
+    <div class="cal-legend">
+      <span><i style="background:var(--turf-bright)"></i>Available</span>
+      <span><i style="background:var(--amber)"></i>Limited availability</span>
+      <span><i style="background:var(--red)"></i>Fully booked</span>
+    </div>`;
+}
+
+function pickModalDate(iso){ mState.date = iso; mState.time=null; renderModal(); }
+function pickModalDate_navPrev(){ mState.calMonth.setMonth(mState.calMonth.getMonth()-1); renderModal(); }
+function pickModalDate_navNext(){ mState.calMonth.setMonth(mState.calMonth.getMonth()+1); renderModal(); }
+
+function renderStepDate(){
+  modalBody.innerHTML = `
+    <div class="step-label">Step 1 of 5</div>
+    <div class="step-title">Choose Date</div>
+    ${buildCalendarHTML(mState.calMonth, mState.date, 'pickModalDate')}
+  `;
+  modalFoot.innerHTML = `<span></span><button class="btn btn-primary" ${mState.date?'':'disabled'} onclick="mState.step=2; renderModal();">Continue</button>`;
+}
+
+function pickModalTime(slot, disabled){
+  if(disabled) return;
+  mState.time = slot;
+  renderModal();
+}
+function renderStepTime(){
+  const slots = slotsForDate(mState.date);
+  modalBody.innerHTML = `
+    <div class="step-label">Step 2 of 5</div>
+    <div class="step-title">Choose Time — ${fmtDate(mState.date)}</div>
+    <div class="slot-grid">
+      ${slots.map(s=>`
+        <button type="button" class="slot ${mState.time===s.slot?'selected':''}" ${s.unavailable?'disabled':''}
+          onclick="pickModalTime('${s.slot}', ${s.unavailable})">
+          <span>${s.slot}</span>
+          <span class="status">${s.unavailable?'Unavailable':'Available'}</span>
+        </button>`).join('')}
+    </div>`;
+  modalFoot.innerHTML = `
+    <button class="btn btn-ghost" onclick="mState.step=1; renderModal();">Back</button>
+    <button class="btn btn-primary" ${mState.time?'':'disabled'} onclick="mState.step=3; renderModal();">Continue</button>`;
+}
+
+function renderStepInfo(){
+  modalBody.innerHTML = `
+    <div class="step-label">Step 3 of 5</div>
+    <div class="step-title">Your Information</div>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label for="mfActivity">Activity / Event Type</label>
+        <select id="mfActivity">
+          <option value="">Choose one</option>
+          <option>Football</option><option>Cricket</option><option>Basketball</option><option>Badminton</option>
+          <option>Corporate / Community Event</option><option>Concert / Cultural Program</option>
+        </select>
+      </div>
+      <div class="form-field full">
+        <label for="mfName">Full Name</label>
+        <input id="mfName" type="text" placeholder="Your full name">
+      </div>
+      <div class="form-field">
+        <label for="mfPhone">Phone Number</label>
+        <input id="mfPhone" type="tel" placeholder="01XXXXXXXXX">
+      </div>
+      <div class="form-field">
+        <label for="mfEmail">Gmail / Email</label>
+        <input id="mfEmail" type="email" placeholder="you@gmail.com">
+      </div>
+    </div>
+    <div class="field-err" id="mfErr" style="margin-top:8px;"></div>
+  `;
+  document.getElementById('mfActivity').value = mState.activity;
+  document.getElementById('mfName').value = mState.name;
+  document.getElementById('mfPhone').value = mState.phone;
+  document.getElementById('mfEmail').value = mState.email;
+
+  modalFoot.innerHTML = `
+    <button class="btn btn-ghost" onclick="mState.step=2; renderModal();">Back</button>
+    <button class="btn btn-primary" onclick="submitInfoStep();">Continue</button>`;
+}
+function submitInfoStep(){
+  const activity = document.getElementById('mfActivity').value;
+  const name = document.getElementById('mfName').value.trim();
+  const phone = document.getElementById('mfPhone').value.trim();
+  const email = document.getElementById('mfEmail').value.trim();
+  const err = validateBookingFields({name, phone, email, date:mState.date, time:mState.time, activity});
+  if(err){ document.getElementById('mfErr').textContent = err; return; }
+  mState.activity=activity; mState.name=name; mState.phone=phone; mState.email=email;
+  mState.step=4; renderModal();
+}
+
+function renderStepReview(){
+  modalBody.innerHTML = `
+    <div class="step-label">Step 4 of 5</div>
+    <div class="step-title">Review Request</div>
+    <div class="review-row"><span>Activity</span><span>${mState.activity}</span></div>
+    <div class="review-row"><span>Date</span><span>${fmtDate(mState.date)}</span></div>
+    <div class="review-row"><span>Time</span><span>${mState.time}</span></div>
+    <div class="review-row"><span>Name</span><span>${mState.name}</span></div>
+    <div class="review-row"><span>Phone</span><span>${mState.phone}</span></div>
+    <div class="review-row"><span>Email</span><span>${mState.email}</span></div>
+    <p style="color:var(--gray); font-size:13.5px; margin-top:18px;">This submits a booking request — it does not confirm your slot. Our team will contact you to confirm availability.</p>
+  `;
+  modalFoot.innerHTML = `
+    <button class="btn btn-ghost" onclick="mState.step=3; renderModal();">Back</button>
+    <button class="btn btn-primary" id="reviewSubmitBtn" onclick="finalizeBooking();">Submit Request</button>`;
+}
+
+async function finalizeBooking(){
+  const btn = document.getElementById('reviewSubmitBtn');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  // re-check availability just before submit (server-side style validation)
+  const slots = slotsForDate(mState.date);
+  const chosen = slots.find(s=>s.slot===mState.time);
+  if(chosen && chosen.unavailable){
+    mState.step = 2; renderModal();
+    return;
+  }
+  await submitBooking({name:mState.name, phone:mState.phone, email:mState.email, date:mState.date, time:mState.time, activity:mState.activity});
+  mState.step = 5;
+  renderModal();
+}
+
+function renderStepDone(){
+  modalBody.innerHTML = `
+    <div class="success-box">
+      <div class="success-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3>Thank you!</h3>
+      <p>Your booking request has been submitted successfully. Our team will review your request and contact you shortly to confirm availability.</p>
+    </div>`;
+  modalFoot.innerHTML = `<span></span><button class="btn btn-primary" onclick="closeBooking();">Done</button>`;
+}
+
+/* ============================================================
+   ADMIN — auth (demo only), dashboard, calendar, bookings, manual/block
+   ============================================================ */
+const ADMIN_PASSWORD = 'swadesh2026';
+function openAdminLogin(){ document.getElementById('adminLoginOverlay').classList.add('open'); document.getElementById('adminPass').value=''; document.getElementById('adminLoginErr').textContent=''; }
+function closeAdminLogin(){ document.getElementById('adminLoginOverlay').classList.remove('open'); }
+async function tryAdminLogin(){
+  const val = document.getElementById('adminPass').value;
+  if(val !== ADMIN_PASSWORD){ document.getElementById('adminLoginErr').textContent = 'Incorrect password.'; return; }
+  closeAdminLogin();
+  document.getElementById('siteView').classList.add('hidden');
+  document.getElementById('adminView').classList.add('open');
+  await loadData();
+  renderAdmin();
+}
+function exitAdmin(){
+  document.getElementById('adminView').classList.remove('open');
+  document.getElementById('siteView').classList.remove('hidden');
+}
+
+let bookingFilter = 'all';
+function setBookingFilter(btn){
+  document.querySelectorAll('#panelBookings .mini-btn').forEach(b=>{b.style.borderColor='var(--line)'; b.style.color='var(--white)';});
+  btn.style.borderColor='var(--turf-bright)'; btn.style.color='var(--turf-bright)';
+  bookingFilter = btn.dataset.f;
+  renderBookingsTable();
+}
+function switchAdminTab(btn){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(btn.dataset.panel).classList.add('active');
+  if(btn.dataset.panel==='panelCalendar') renderAdminCalendar();
+  if(btn.dataset.panel==='panelManual') renderManualPanel();
+}
+
+function renderAdmin(){
+  renderStats();
+  renderBookingsTable();
+  renderAdminCalendar();
+  renderManualPanel();
+}
+
+function renderStats(){
+  const total = BOOKINGS.length;
+  const pending = BOOKINGS.filter(b=>b.status==='pending').length;
+  const approved = BOOKINGS.filter(b=>b.status==='approved').length;
+  const rejected = BOOKINGS.filter(b=>b.status==='rejected').length;
+  const today = todayISO();
+  const upcoming = BOOKINGS.filter(b=> b.status==='approved' && b.date>=today).length;
+  const todays = BOOKINGS.filter(b=> b.date===today && b.status==='approved').length;
+  const cards = [
+    ['Total Requests', total],['Pending', pending],['Approved', approved],
+    ['Rejected', rejected],['Upcoming Bookings', upcoming],["Today's Bookings", todays]
+  ];
+  document.getElementById('statGrid').innerHTML = cards.map(([label,val])=>
+    `<div class="stat-card"><b>${val}</b><span>${label}</span></div>`).join('');
+}
+
+function renderBookingsTable(){
+  let list = BOOKINGS.slice().sort((a,b)=> a.date<b.date?1:-1);
+  if(bookingFilter!=='all') list = list.filter(b=>b.status===bookingFilter);
+  const wrap = document.getElementById('bookingsTableWrap');
+  if(list.length===0){
+    wrap.innerHTML = `<div class="empty-state">No bookings in this view yet. Requests submitted from the site will appear here.</div>`;
+    return;
+  }
+  wrap.innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>Date</th><th>Time</th><th>Activity</th><th>Name</th><th>Phone</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      ${list.map(b=>`
+        <tr>
+          <td>${fmtDate(b.date)}</td>
+          <td>${b.time}</td>
+          <td>${b.activity}</td>
+          <td>${b.name}</td>
+          <td>${b.phone}</td>
+          <td>${b.email}</td>
+          <td><span class="badge badge-${b.status}">${b.status}</span></td>
+          <td><div class="row-actions">
+            ${b.status==='pending' ? `<button class="mini-btn approve" onclick="setStatus('${b.id}','approved')">Approve</button><button class="mini-btn reject" onclick="setStatus('${b.id}','rejected')">Reject</button>` : ''}
+            ${b.status==='approved' ? `<button class="mini-btn cancel" onclick="setStatus('${b.id}','cancelled')">Cancel</button>` : ''}
+          </div></td>
+        </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+async function setStatus(id, status){
+  const b = BOOKINGS.find(x=>x.id===id);
+  if(!b) return;
+  b.status = status;
+  await saveBookings();
+  renderAdmin();
+}
+
+function renderManualPanel(){
+  const slotSel = document.getElementById('mSlot');
+  slotSel.innerHTML = TIME_SLOTS.map(s=>`<option>${s}</option>`).join('');
+  const bSlotSel = document.getElementById('bSlot');
+  bSlotSel.innerHTML = '<option value="all">Entire day</option>' + TIME_SLOTS.map(s=>`<option>${s}</option>`).join('');
+  document.getElementById('mDate').min = todayISO();
+  document.getElementById('bDate').min = todayISO();
+
+  const entries = Object.entries(BLOCKED).filter(([,v])=>v.length>0);
+  const list = document.getElementById('blockedList');
+  if(entries.length===0){ list.innerHTML = '<p style="margin-top:8px;">No dates or slots are currently blocked.</p>'; return; }
+  list.innerHTML = entries.map(([date, slots])=>`
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line);">
+      <span>${fmtDate(date)} — ${slots.includes('all') ? 'Entire day' : slots.join(', ')}</span>
+      <button class="mini-btn cancel" onclick="unblockDate('${date}')">Unblock</button>
+    </div>`).join('');
+}
+
+async function addManualBooking(){
+  const name = document.getElementById('mName').value.trim();
+  const phone = document.getElementById('mPhone').value.trim();
+  const email = document.getElementById('mEmail').value.trim();
+  const date = document.getElementById('mDate').value;
+  const time = document.getElementById('mSlot').value;
+  const activity = document.getElementById('mActivity').value;
+  const err = validateBookingFields({name, phone, email, date, time, activity});
+  const errEl = document.getElementById('mErr');
+  if(err){ errEl.textContent = err; return; }
+  errEl.textContent = '';
+  const b = await submitBooking({name, phone, email, date, time, activity});
+  b.status = 'approved';
+  await saveBookings();
+  ['mName','mPhone','mEmail','mDate'].forEach(id=>document.getElementById(id).value='');
+  renderAdmin();
+}
+
+async function addBlock(){
+  const date = document.getElementById('bDate').value;
+  const slot = document.getElementById('bSlot').value;
+  const errEl = document.getElementById('bErr');
+  if(!date){ errEl.textContent = 'Please choose a date.'; return; }
+  errEl.textContent = '';
+  if(!BLOCKED[date]) BLOCKED[date] = [];
+  if(slot==='all'){ BLOCKED[date] = ['all']; }
+  else if(!BLOCKED[date].includes(slot) && !BLOCKED[date].includes('all')){ BLOCKED[date].push(slot); }
+  await saveBlocked();
+  document.getElementById('bDate').value='';
+  renderAdmin();
+}
+async function unblockDate(date){
+  delete BLOCKED[date];
+  await saveBlocked();
+  renderAdmin();
+}
+
+/* admin calendar */
+let adminCalMonth = new Date();
+function adminCalNav(dir){ adminCalMonth.setMonth(adminCalMonth.getMonth()+dir); renderAdminCalendar(); }
+let adminSelectedDay = null;
+function renderAdminCalendar(){
+  const y = adminCalMonth.getFullYear(), m = adminCalMonth.getMonth();
+  const first = new Date(y,m,1);
+  const startDow = first.getDay();
+  const daysInMonth = new Date(y,m+1,0).getDate();
+  document.getElementById('adminCalMonth').textContent = adminCalMonth.toLocaleDateString('en-US',{month:'long', year:'numeric'});
+  const dows = ['S','M','T','W','T','F','S'];
+  let html = dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=0;i<startDow;i++) html += '<div class="daycell empty"></div>';
+  for(let day=1; day<=daysInMonth; day++){
+    const iso = `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const status = dateStatusAdmin(iso);
+    const dotClass = status==='green'?'dot-green':status==='amber'?'dot-amber':'dot-red';
+    html += `<button type="button" class="daycell" onclick="showAdminDay('${iso}')">
+      <span>${day}</span><span class="dot-status ${dotClass}"></span>
+    </button>`;
+  }
+  document.getElementById('adminCalGrid').innerHTML = html;
+  if(adminSelectedDay) showAdminDay(adminSelectedDay);
+}
+function showAdminDay(iso){
+  adminSelectedDay = iso;
+  const dayBookings = BOOKINGS.filter(b=>b.date===iso);
+  const blockedSlots = BLOCKED[iso] || [];
+  const box = document.getElementById('adminDayDetail');
+  box.style.display = 'block';
+  let rows = '';
+  if(blockedSlots.length){
+    rows += `<div class="drow"><span>Blocked</span><span>${blockedSlots.includes('all')?'Entire day':blockedSlots.join(', ')}</span></div>`;
+  }
+  if(dayBookings.length===0 && blockedSlots.length===0){
+    rows += `<div class="drow"><span>No activity on this date.</span><span></span></div>`;
+  } else {
+    dayBookings.forEach(b=>{
+      rows += `<div class="drow"><span>${b.time} — ${b.activity} (${b.name})</span><span class="badge badge-${b.status}">${b.status}</span></div>`;
+    });
+  }
+  box.innerHTML = `<b>${fmtDate(iso)}</b>${rows}`;
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(async function init(){
+  await loadData();
+})();
+</script>
+</body>
+</html>
